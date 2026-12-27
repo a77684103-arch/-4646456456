@@ -1,0 +1,293 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-body: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Default: Material You Warm Terracotta & Sage */
+  --os-canvas: #fdf5ee;
+  --os-canvas-alt: #f9ebe1;
+  --os-surface: #fff9f4;
+  --os-surface-container: #f5e5da;
+  --os-surface-strong: #f3ceba;
+  --os-surface-border: rgba(43, 33, 30, 0.08);
+  --os-ink: #2b211e;
+  --os-ink-muted: #6e5850;
+  --os-accent: #c86d51;
+  --os-accent-deep: #a95238;
+  --os-accent-soft: #f6c7b2;
+  --os-accent-on: #ffffff;
+  --os-secondary: #b7b992;
+  --os-secondary-soft: #d9dbc0;
+  --os-tertiary: #f3ceba;
+  --os-icon-bg: #fde4d6;
+  --os-icon-bg-alt: #f4e2b8;
+  --os-icon-fg: #543e31;
+  --os-desk: #ece9e0;
+  --os-desk-ink: #3c342e;
+}
+
+[data-palette="sage"] {
+  --os-canvas: #f4f7ef;
+  --os-canvas-alt: #ebf0e2;
+  --os-surface: #fafcf7;
+  --os-surface-container: #e3e9d6;
+  --os-surface-strong: #d4ddbe;
+  --os-surface-border: rgba(36, 44, 32, 0.09);
+  --os-ink: #21291e;
+  --os-ink-muted: #586352;
+  --os-accent: #6c8055;
+  --os-accent-deep: #51633d;
+  --os-accent-soft: #cad8b5;
+  --os-accent-on: #ffffff;
+  --os-secondary: #c98f6d;
+  --os-secondary-soft: #ead0be;
+  --os-tertiary: #dbe3ca;
+  --os-icon-bg: #e1ebd0;
+  --os-icon-bg-alt: #f0e3cf;
+  --os-icon-fg: #34412b;
+  --os-desk: #e5e8df;
+  --os-desk-ink: #2d352a;
+}
+
+.dark {
+  --os-canvas: #1c1614;
+  --os-canvas-alt: #241c19;
+  --os-surface: #28201d;
+  --os-surface-container: #332925;
+  --os-surface-strong: #4a352c;
+  --os-surface-border: rgba(255, 240, 232, 0.09);
+  --os-ink: #f8ece4;
+  --os-ink-muted: #c2aea3;
+  --os-accent: #e59376;
+  --os-accent-deep: #c86d51;
+  --os-accent-soft: #5c3427;
+  --os-accent-on: #23140f;
+  --os-secondary: #9fa37a;
+  --os-secondary-soft: #3a3d2b;
+  --os-tertiary: #4e372d;
+  --os-icon-bg: #3b2d27;
+  --os-icon-bg-alt: #3b3828;
+  --os-icon-fg: #f3d5c5;
+  --os-desk: #131110;
+  --os-desk-ink: #e5dbd3;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-body);
+  background-color: var(--os-desk);
+  color: var(--os-ink);
+  transition: background-color 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Material You Spring Motion */
+@keyframes appLaunch {
+  0% {
+    opacity: 0;
+    transform: scale(0.86) translateY(34px);
+    border-radius: 44px;
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.01) translateY(-2px);
+    border-radius: 26px;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    border-radius: 0px;
+  }
+}
+
+@keyframes sheetSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes homeStagger {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-app-launch {
+  animation: appLaunch 380ms cubic-bezier(0.2, 0.9, 0.25, 1.05) forwards;
+}
+
+.animate-sheet-up {
+  animation: sheetSlideUp 300ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-in {
+  animation: popIn 240ms cubic-bezier(0.22, 1.2, 0.36, 1) forwards;
+}
+
+.animate-home-in {
+  animation: homeStagger 320ms cubic-bezier(0.2, 0.9, 0.25, 1) forwards;
+}
+
+/* Custom Material You Slider */
+input[type="range"].m3-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--os-accent);
+  border: 2.5px solid var(--os-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  transition: transform 150ms cubic-bezier(0.2, 0.9, 0.25, 1.2);
+}
+
+input[type="range"].m3-slider::-webkit-slider-thumb:active {
+  transform: scale(1.22);
+}
+
+input[type="range"].m3-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--os-accent);
+  border: 2.5px solid var(--os-surface);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+/* Phone bezel shadow */
+.phone-shadow {
+  box-shadow:
+    0 32px 70px -18px rgba(32, 24, 20, 0.32),
+    0 12px 26px -10px rgba(32, 24, 20, 0.18),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.dark .phone-shadow {
+  box-shadow:
+    0 36px 80px -16px rgba(0, 0, 0, 0.72),
+    0 14px 32px -10px rgba(0, 0, 0, 0.5),
+    inset 0 0 0 1.5px rgba(255, 255, 255, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Realistic Android touch fingertip cursor inside the 7" display */
+.touch-screen,
+.touch-screen *,
+.touch-screen button,
+.touch-screen a,
+.touch-screen [role="button"],
+.touch-screen input[type="range"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='rgba(255,255,255,0.34)' stroke='rgba(43,33,30,0.42)' stroke-width='1.75'/%3E%3Ccircle cx='16' cy='16' r='3' fill='rgba(255,255,255,0.72)'/%3E%3C/svg%3E") 16 16, auto !important;
+}
+
+.touch-screen:active,
+.touch-screen:active *,
+.touch-screen button:active,
+.touch-screen [role="button"]:active {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='9.5' fill='rgba(200,109,81,0.48)' stroke='rgba(255,255,255,0.9)' stroke-width='2'/%3E%3C/svg%3E") 16 16, auto !important;
+}
+
+.touch-screen input[type="text"],
+.touch-screen input:not([type]),
+.touch-screen textarea {
+  cursor: text !important;
+}
+
+/* Subtle Material touch ripple feedback */
+@keyframes touchRipple {
+  0% {
+    opacity: 0.7;
+    transform: translate(-50%, -50%) scale(0.35);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.65);
+  }
+}
+
+.animate-touch-ripple {
+  animation: touchRipple 360ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pinShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  40% { transform: translateX(9px); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(5px); }
+}
+
+.animate-pin-shake {
+  animation: pinShake 320ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}

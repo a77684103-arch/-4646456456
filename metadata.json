@@ -1,0 +1,6 @@
+{
+  "name": "Pixel OS · Material You",
+  "description": "Interactive browser-based Android OS experience featuring Material You warm terracotta and sage aesthetics, spring physics, and 12 working native apps.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
